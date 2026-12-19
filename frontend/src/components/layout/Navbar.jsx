@@ -22,7 +22,6 @@ import {
 const navLinks = [
   { path: "/", label: "Home", icon: FiHome },
   { path: "/about", label: "About", icon: FiInfo },
-
   { path: "/projects", label: "Projects", icon: FiBookOpen },
   { path: "/contact", label: "Contact", icon: FiMail },
   { path: "/resume", label: "Resume", icon: FiFileText },
@@ -31,11 +30,8 @@ const navLinks = [
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  // LocalStorage se saved theme uthao (default: dark)
-  const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem("theme");
-    return saved ? saved === "dark" : true;
-  });
+  // Hamesha default Dark Mode se start hoga
+  const [darkMode, setDarkMode] = useState(true);
 
   const location = useLocation();
   const [bubbleStyle, setBubbleStyle] = useState({
@@ -49,15 +45,13 @@ const Navbar = () => {
   const navListRef = useRef(null);
   const linkRefs = useRef([]);
 
-  // HTML root par 'dark' class lagao / hatao
+  // HTML root par 'dark' class lagao / hatao (bina localStorage save kiye)
   useEffect(() => {
     const root = document.documentElement;
     if (darkMode) {
       root.classList.add("dark");
-      localStorage.setItem("theme", "dark");
     } else {
       root.classList.remove("dark");
-      localStorage.setItem("theme", "light");
     }
   }, [darkMode]);
 
