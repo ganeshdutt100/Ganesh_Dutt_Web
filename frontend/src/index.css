@@ -1,1 +1,67 @@
 @import "tailwindcss";
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* === PREMIUM LIGHT MODE SHORTCUT (Replace old one in index.css) === */
+
+/* 1. Page Background thoda cool-gray rakho taaki white cards ubhar kar dikhein */
+html:not(.dark) body,
+html:not(.dark) .bg-gray-950,
+html:not(.dark) .bg-gray-900 {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* 2. Saare Cards & Glass Boxes (including /50, /60, /80 opacity wale) */
+html:not(.dark) [class*="bg-gray-800"]:not(nav):not(nav *),
+html:not(.dark) [class*="bg-gray-900/"]:not(nav):not(nav *),
+html:not(.dark) [class*="bg-white/5"]:not(nav):not(nav *),
+html:not(.dark) [class*="bg-white/10"]:not(nav):not(nav *) {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow:
+    0 10px 25px -5px rgba(15, 23, 42, 0.08),
+    0 4px 10px -2px rgba(15, 23, 42, 0.04) !important;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* 3. Cards par Hover Lift + Soft Indigo Glow */
+html:not(.dark) [class*="bg-gray-800"]:not(nav):not(nav *):hover,
+html:not(.dark) [class*="bg-gray-900/"]:not(nav):not(nav *):hover {
+  border-color: #c7d2fe !important;
+  box-shadow:
+    0 18px 35px -8px rgba(79, 70, 229, 0.14),
+    0 6px 12px -4px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* 4. Inputs & Textareas (Contact Form etc.) */
+html:not(.dark) input,
+html:not(.dark) textarea {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* 5. Text Contrast Fix (Buttons, Badges aur Navbar ko chhod kar) */
+html:not(.dark)
+  :not(button):not(a[class*="bg-"]):not(nav):not(nav *).text-white {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .text-gray-200,
+html:not(.dark) .text-gray-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .text-gray-400 {
+  color: #475569 !important;
+}
+
+/* 6. Borders */
+html:not(.dark) .border-gray-800,
+html:not(.dark) .border-gray-700 {
+  border-color: #e2e8f0 !important;
+}
